@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clientoraa | حول واتساب ديالك لآلة زبناء</title>
+  <meta name="description" content="Clientoraa - حول واتساب ديالك لآلة كتجيب الزبناء يومياً. خدمة احترافية بنتائج مضمونة." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── RESET & BASE ─────────────────────────────────────────────────── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --black:      #0B0B0B;
+      --black-2:    #111111;
+      --black-3:    #181818;
+      --black-4:    #222222;
+      --gold:       #C9A84A;
+      --gold-light: #E8C96A;
+      --gold-dark:  #A8832A;
+      --white:      #FFFFFF;
+      --gray:       #A0A0A0;
+      --gray-dark:  #606060;
+      --radius:     14px;
+      --radius-lg:  24px;
+      --shadow-gold: 0 0 40px rgba(201,168,74,0.18);
+      --shadow-card: 0 8px 40px rgba(0,0,0,0.6);
+      --transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cairo', system-ui, sans-serif;
+      background-color: var(--black);
+      color: var(--white);
+      direction: rtl;
+      text-align: right;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ─── SCROLLBAR ────────────────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+    /* ─── UTILITY ──────────────────────────────────────────────────────── */
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .gold { color: var(--gold); }
+    .white { color: var(--white); }
+    .gray  { color: var(--gray); }
+
+    .section { padding: 90px 0; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(201,168,74,0.12);
+      border: 1px solid rgba(201,168,74,0.35);
+      color: var(--gold);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 7px 18px;
+      border-radius: 50px;
+      letter-spacing: 0.04em;
+      margin-bottom: 22px;
+    }
+
+    .section-title {
+      font-size: clamp(1.9rem, 4.5vw, 2.9rem);
+      font-weight: 900;
+      line-height: 1.35;
+      margin-bottom: 18px;
+    }
+
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--gray);
+      max-width: 640px;
+      margin: 0 auto 50px;
+    }
+
+    .text-center { text-align: center; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+
+    /* ─── GOLD DIVIDER ─────────────────────────────────────────────────── */
+    .divider {
+      width: 70px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      border-radius: 4px;
+      margin: 0 auto 28px;
+    }
+
+    /* ─── BUTTONS ──────────────────────────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 38px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.08);
+      opacity: 0;
+      transition: var(--transition);
+    }
+    .btn:hover::after { opacity: 1; }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light) 60%, var(--gold));
+      color: var(--black);
+      box-shadow: 0 6px 30px rgba(201,168,74,0.45);
+      background-size: 200% 200%;
+      animation: gradientShift 3s ease infinite;
+    }
+    .btn-gold:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 14px 45px rgba(201,168,74,0.6);
+    }
+    .btn-gold:active { transform: translateY(-1px) scale(1.01); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--gold);
+      border: 2px solid var(--gold);
+    }
+    .btn-outline:hover {
+      background: var(--gold);
+      color: var(--black);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 35px rgba(201,168,74,0.4);
+    }
+
+    .btn-lg { padding: 20px 52px; font-size: 1.2rem; }
+
+    @keyframes gradientShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ─── NAVBAR ───────────────────────────────────────────────────────── */
+    .navbar {
+      position: fixed;
+      top: 0; right: 0; left: 0;
+      z-index: 1000;
+      padding: 18px 0;
+      background: rgba(11,11,11,0.7);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(201,168,74,0.12);
+      transition: var(--transition);
+    }
+    .navbar.scrolled {
+      padding: 12px 0;
+      background: rgba(11,11,11,0.95);
+      box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+    .logo span { color: var(--gold); }
+    .nav-cta { display: flex; align-items: center; gap: 12px; }
+
+    /* ─── HERO SECTION ─────────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 90px;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% -10%, rgba(201,168,74,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 50% at 80% 80%, rgba(201,168,74,0.07) 0%, transparent 60%),
+        var(--black);
+      z-index: 0;
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,74,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,74,0.06) 1px, transparent 1px);
+      background-size: 50px 50px;
+      z-index: 0;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 860px;
+      margin: 0 auto;
+      animation: fadeUp 0.9s ease both;
+    }
+
+    .hero-emoji {
+      font-size: 3.5rem;
+      margin-bottom: 16px;
+      display: block;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-12px); }
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 6vw, 4rem);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 24px;
+      color: var(--white);
+    }
+    .hero-title .highlight {
+      color: var(--gold);
+      position: relative;
+    }
+    .hero-title .highlight::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; right: 0; left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      border-radius: 2px;
+      transform: scaleX(0);
+      transform-origin: right;
+      animation: underlineIn 1s 0.8s ease forwards;
+    }
+    @keyframes underlineIn { to { transform: scaleX(1); } }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: var(--gray);
+      max-width: 620px;
+      margin: 0 auto 40px;
+      line-height: 1.85;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 52px;
+    }
+
+    .hero-trust {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.88rem;
+      color: var(--gray);
+      font-weight: 600;
+    }
+    .trust-item .dot {
+      width: 8px; height: 8px;
+      background: var(--gold);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* scroll indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 32px;
+      left: 50%; transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      opacity: 0.5;
+      animation: bounce 2.2s ease-in-out infinite;
+    }
+    .scroll-indicator span { font-size: 0.7rem; color: var(--gray); letter-spacing: 0.1em; }
+    .scroll-indicator svg { color: var(--gold); }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ─── PAIN SECTION ─────────────────────────────────────────────────── */
+    #pain { background: var(--black-2); }
+
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+      margin-top: 50px;
+    }
+
+    .pain-card {
+      background: var(--black-3);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius);
+      padding: 30px 26px;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .pain-card::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0; left: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #ff4444, #ff6666);
+      opacity: 0;
+      transition: var(--transition);
+    }
+    .pain-card:hover { transform: translateY(-6px); border-color: rgba(255,68,68,0.2); }
+    .pain-card:hover::before { opacity: 1; }
+
+    .pain-icon {
+      font-size: 2.2rem;
+      margin-bottom: 14px;
+      display: block;
+    }
+    .pain-card h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    .pain-card p {
+      font-size: 0.92rem;
+      color: var(--gray);
+      line-height: 1.7;
+    }
+
+    /* ─── SOLUTION SECTION ─────────────────────────────────────────────── */
+    #solution { background: var(--black); }
+
+    .solution-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .solution-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-top: 30px;
+    }
+    .solution-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 1rem;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+    .solution-list li .check {
+      flex-shrink: 0;
+      width: 26px; height: 26px;
+      background: rgba(201,168,74,0.15);
+      border: 1px solid rgba(201,168,74,0.4);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold);
+      font-size: 0.8rem;
+      margin-top: 2px;
+    }
+    .solution-list li strong { color: var(--white); }
+
+    .solution-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .phone-mockup {
+      width: 240px;
+      background: var(--black-3);
+      border: 1px solid rgba(201,168,74,0.25);
+      border-radius: 36px;
+      padding: 16px;
+      box-shadow: var(--shadow-gold), var(--shadow-card);
+      position: relative;
+      z-index: 2;
+    }
+    .phone-screen {
+      background: #128C7E;
+      border-radius: 24px;
+      padding: 18px 14px;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .phone-topbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+    }
+    .phone-avatar {
+      width: 36px; height: 36px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 0.9rem; color: var(--black);
+    }
+    .phone-name { font-size: 0.8rem; font-weight: 700; color: #fff; }
+    .phone-status { font-size: 0.65rem; color: rgba(255,255,255,0.6); }
+
+    .msg {
+      font-size: 0.72rem;
+      line-height: 1.5;
+      padding: 8px 12px;
+      border-radius: 12px;
+      max-width: 85%;
+      direction: rtl;
+    }
+    .msg-received {
+      background: #fff;
+      color: #111;
+      border-bottom-right-radius: 4px;
+      align-self: flex-end;
+    }
+    .msg-sent {
+      background: #DCF8C6;
+      color: #111;
+      border-bottom-left-radius: 4px;
+      align-self: flex-start;
+    }
+    .msg-time {
+      font-size: 0.58rem;
+      color: var(--gray-dark);
+      text-align: left;
+      margin-top: 3px;
+    }
+
+    .glow-ring {
+      position: absolute;
+      width: 320px; height: 320px;
+      border: 1px solid rgba(201,168,74,0.12);
+      border-radius: 50%;
+      animation: ringPulse 4s ease-in-out infinite;
+    }
+    .glow-ring-2 {
+      width: 420px; height: 420px;
+      animation-delay: 1s;
+    }
+    .glow-ring-3 {
+      width: 520px; height: 520px;
+      animation-delay: 2s;
+    }
+    @keyframes ringPulse {
+      0%, 100% { opacity: 0.2; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(1.03); }
+    }
+
+    /* ─── OFFER SECTION ────────────────────────────────────────────────── */
+    #offer { background: var(--black-2); }
+
+    .offer-card {
+      background: var(--black-3);
+      border: 2px solid var(--gold);
+      border-radius: var(--radius-lg);
+      padding: 54px 48px;
+      max-width: 780px;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-gold), var(--shadow-card);
+      text-align: center;
+    }
+
+    .offer-card::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0; left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold-dark));
+    }
+
+    .offer-tag {
+      position: absolute;
+      top: 20px; left: 20px;
+      background: #ff4444;
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 50px;
+      letter-spacing: 0.05em;
+      animation: pulse 2s ease infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,68,68,0.5); }
+      50%       { transform: scale(1.05); box-shadow: 0 0 0 8px rgba(255,68,68,0); }
+    }
+
+    .offer-name {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--gold);
+      margin-bottom: 10px;
+      letter-spacing: 0.02em;
+    }
+    .offer-desc {
+      color: var(--gray);
+      font-size: 1rem;
+      margin-bottom: 36px;
+    }
+
+    .offer-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 38px;
+      text-align: right;
+    }
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.95rem;
+      color: var(--white);
+      background: rgba(201,168,74,0.07);
+      border: 1px solid rgba(201,168,74,0.15);
+      border-radius: 10px;
+      padding: 12px 16px;
+      transition: var(--transition);
+    }
+    .feature-item:hover {
+      background: rgba(201,168,74,0.14);
+      border-color: rgba(201,168,74,0.35);
+    }
+    .feature-item .fi { font-size: 1.2rem; flex-shrink: 0; }
+
+    .bonus-box {
+      background: rgba(201,168,74,0.08);
+      border: 1px dashed rgba(201,168,74,0.35);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-bottom: 36px;
+      text-align: right;
+    }
+    .bonus-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .bonus-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .bonus-list li {
+      font-size: 0.92rem;
+      color: var(--gray);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .bonus-list li::before { content: '🎁'; font-size: 0.9rem; }
+
+    .price-block {
+      margin-bottom: 32px;
+    }
+    .price-old {
+      font-size: 1.1rem;
+      color: var(--gray-dark);
+      text-decoration: line-through;
+      margin-bottom: 6px;
+    }
+    .price-main {
+      font-size: clamp(2.8rem, 7vw, 4rem);
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .price-currency {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      vertical-align: super;
+      margin-right: 4px;
+    }
+    .price-note {
+      font-size: 0.82rem;
+      color: var(--gray);
+      margin-top: 8px;
+    }
+
+    /* ─── TESTIMONIALS ─────────────────────────────────────────────────── */
+    #testimonials { background: var(--black); }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+      margin-top: 50px;
+    }
+
+    .testimonial-card {
+      background: var(--black-3);
+      border: 1px solid rgba(201,168,74,0.15);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .testimonial-card::before {
+      content: '"';
+      position: absolute;
+      top: -10px; left: 20px;
+      font-size: 8rem;
+      color: rgba(201,168,74,0.08);
+      font-family: serif;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .testimonial-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(201,168,74,0.4);
+      box-shadow: var(--shadow-gold);
+    }
+
+    .stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 16px;
+      flex-direction: row-reverse;
+      justify-content: flex-end;
+    }
+    .stars span { color: var(--gold); font-size: 1rem; }
+
+    .testimonial-text {
+      font-size: 0.97rem;
+      color: var(--gray);
+      line-height: 1.75;
+      margin-bottom: 22px;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .author-avatar {
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--black);
+      flex-shrink: 0;
+    }
+    .author-info { flex: 1; }
+    .author-name { font-size: 0.95rem; font-weight: 800; color: var(--white); }
+    .author-role { font-size: 0.78rem; color: var(--gray); }
+
+    /* ─── STATS SECTION ────────────────────────────────────────────────── */
+    #stats {
+      background: linear-gradient(135deg, var(--black-2) 0%, var(--black-3) 100%);
+      border-top: 1px solid rgba(201,168,74,0.1);
+      border-bottom: 1px solid rgba(201,168,74,0.1);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 40px 20px;
+      position: relative;
+    }
+    .stat-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 0; top: 30%; bottom: 30%;
+      width: 1px;
+      background: rgba(201,168,74,0.15);
+    }
+    .stat-number {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat-label {
+      font-size: 1.05rem;
+      color: var(--gray);
+      font-weight: 600;
+    }
+    .stat-icon { font-size: 1.8rem; margin-bottom: 14px; }
+
+    /* ─── URGENCY SECTION ──────────────────────────────────────────────── */
+    #urgency {
+      background: var(--black);
+      padding: 70px 0;
+    }
+
+    .urgency-box {
+      background: linear-gradient(135deg, rgba(201,168,74,0.08) 0%, rgba(201,168,74,0.03) 100%);
+      border: 2px solid rgba(201,168,74,0.3);
+      border-radius: var(--radius-lg);
+      padding: 52px 44px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .urgency-box::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0; left: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      animation: shimmer 2.5s ease infinite;
+    }
+    @keyframes shimmer {
+      0%   { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .urgency-fire { font-size: 2.5rem; margin-bottom: 16px; display: block; }
+
+    .spots-counter {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,68,68,0.12);
+      border: 1px solid rgba(255,68,68,0.35);
+      color: #ff6666;
+      padding: 10px 24px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 24px;
+      animation: pulse 2.5s ease infinite;
+    }
+    .spots-dot {
+      width: 10px; height: 10px;
+      background: #ff4444;
+      border-radius: 50%;
+      animation: blink 1.2s ease infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.2; }
+    }
+
+    .urgency-title {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+    .urgency-sub {
+      font-size: 1.05rem;
+      color: var(--gray);
+      margin-bottom: 36px;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ─── FINAL CTA ────────────────────────────────────────────────────── */
+    #final-cta {
+      background: var(--black-2);
+      padding: 90px 0;
+    }
+
+    .final-cta-inner {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* ─── FOOTER ───────────────────────────────────────────────────────── */
+    footer {
+      background: var(--black);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 36px 0;
+      text-align: center;
+    }
+    footer p {
+      font-size: 0.85rem;
+      color: var(--gray-dark);
+    }
+    footer .footer-logo {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: 10px;
+      display: block;
+    }
+    footer .footer-logo span { color: var(--gold); }
+
+    /* ─── FLOATING WHATSAPP ────────────────────────────────────────────── */
+    .floating-wa {
+      position: fixed;
+      bottom: 28px;
+      left: 28px;
+      z-index: 9999;
+      width: 62px; height: 62px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 30px rgba(37,211,102,0.5);
+      text-decoration: none;
+      transition: var(--transition);
+      animation: floatWA 3s ease-in-out infinite;
+    }
+    .floating-wa:hover {
+      transform: scale(1.15);
+      box-shadow: 0 10px 40px rgba(37,211,102,0.7);
+    }
+    .floating-wa svg { width: 32px; height: 32px; fill: #fff; }
+
+    .wa-tooltip {
+      position: absolute;
+      right: 70px;
+      bottom: 50%;
+      transform: translateY(50%);
+      background: var(--black-3);
+      color: var(--white);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 8px;
+      white-space: nowrap;
+      border: 1px solid rgba(201,168,74,0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition);
+    }
+    .wa-tooltip::after {
+      content: '';
+      position: absolute;
+      left: -6px;
+      top: 50%; transform: translateY(-50%);
+      border: 6px solid transparent;
+      border-right-color: var(--black-3);
+      border-left: none;
+    }
+    .floating-wa:hover .wa-tooltip { opacity: 1; right: 78px; }
+
+    @keyframes floatWA {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-8px); }
+    }
+
+    /* ─── ANIMATIONS ───────────────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ─── RESPONSIVE ───────────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .solution-wrapper { grid-template-columns: 1fr; }
+      .solution-visual { display: none; }
+      .offer-features { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 650px) {
+      .stats-grid { grid-template-columns: 1fr; }
+      .stat-item::after { display: none; }
+      .stat-item { padding: 24px 20px; }
+      .offer-card { padding: 36px 22px; }
+      .urgency-box { padding: 36px 20px; }
+      .hero-cta { flex-direction: column; align-items: center; }
+      .btn-lg { width: 100%; justify-content: center; }
+      .hero-trust { gap: 16px; }
+      .floating-wa { bottom: 18px; left: 18px; width: 54px; height: 54px; }
+    }
+
+    @media (max-width: 480px) {
+      .section { padding: 64px 0; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .pain-grid { grid-template-columns: 1fr; }
+      .navbar .btn { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="logo">Client<span>oraa</span></a>
+      <div class="nav-cta">
+        <a href="https://wa.me/212600000000?text=السلام عليكم، بغيت نعرف أكثر على الخدمة" class="btn btn-gold" target="_blank" rel="noopener">
+          💬 تواصل معنا
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+
+    <div class="container">
+      <div class="hero-content">
+        <div class="badge">✨ الخدمة رقم 1 في المغرب للبيع عبر واتساب</div>
+        <span class="hero-emoji">🚀</span>
+        <h1 class="hero-title">
+          حول واتساب ديالك
+          <br />
+          <span class="highlight">لآلة كتجيب الزبناء يومياً</span>
+        </h1>
+        <p class="hero-sub">
+          مع Clientoraa، غادي تبني حضور احترافي على واتساب يجيب ليك زبناء حقيقيين كل يوم — بلا إعلانات مكلفة، بلا تضييع وقت.
+        </p>
+        <div class="hero-cta">
+          <a href="https://wa.me/212600000000?text=السلام عليكم، بغيت نبدأ مع Clientoraa" class="btn btn-gold btn-lg" target="_blank" rel="noopener">
+            💬 ابدأ الآن عبر واتساب
+          </a>
+          <a href="#offer" class="btn btn-outline btn-lg">
+            🎁 شوف العرض
+          </a>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-item"><span class="dot"></span> نتائج في 7 أيام</div>
+          <div class="trust-item"><span class="dot"></span> +50 عميل راضي</div>
+          <div class="trust-item"><span class="dot"></span> ضمان 100%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <span>اكتشف أكثر</span>
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       PAIN SECTION
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <section id="pain" class="section">
+    <div class="container">
+      <div class="text-center reveal">
+        <div class="badge">😤 المشاكل اللي كتعاني منها</div>
+        <h2 class="section-title">واش هادو هما حالتك؟</h2>
+        <div class="divider"></div>
+        <p class="section-sub mx-auto">
+          كثير من أصحاب المشاريع عندهم نفس المشاكل — بلا زبناء، بلا مبيعات، بلا نتائج واضحة
+        </p>
+      </div>
+
+      <div class="pain-grid">
+        <div class="pain-card reveal reveal-delay-1">
+          <span class="pain-icon">😩</span>
+          <h3>ما عندكش زبناء كافيين</h3>
+          <p>كتحاول تجيب الناس لمشروعك ولكن ما كيجي حتى واحد — والإحباط كيتزاد كل يوم.</p>
+        </div>
+        <div class="pain-card reveal reveal-delay-2">
+          <span class="pain-icon">💸</span>
+          <h3>كتصرف فالإعلانات بلا نتيجة</h3>
+          <p>خسرتي فلوس كثيرة فالإعلانات ديال الفيسبوك وإنستغرام ولكن ما شفتيش عائد حقيقي.</p>
+        </div>
+        <div class="pain-card reveal reveal-delay-3">
+          <span class="pain-icon">📉</span>
+          <h3>واتساب ديالك ساكت وما كيرن</h3>
+          <p>الناس كيشوفو منتوجاتك ولكن ما كيسولوك حتى سؤال — كنك تشرب الما فالغربال.</p>
+        </div>
+        <div class="pain-card reveal reveal-delay-4">
+          <span class="pain-icon">🤯</span>
+          <h3>ما عندكش وقت تتعلم التسويق</h3>
+          <p>عارف باش خاصك تسوق، ولكن ما عندكش الوقت ولا المعرفة — والمشروع واقف فبلاصته.</p>
+        </div>
+        <div class="pain-card reveal reveal-delay-1">
+          <span class="pain-icon">😰</span>
+          <h3>الناس ما كيثقوش فيك</h3>
+          <p>بلا صورة احترافية وبلا حضور قوي، الزبناء المحتملين كيديرو الوجه ويمشيو.</p>
+        </div>
+        <div class="pain-card reveal reveal-delay-2">
+          <span class="pain-icon">🔄</span>
+          <h3>كتكرر نفس الأخطاء</h3>
+          <p>كتجرب طرق مختلفة ولكن بلا استراتيجية واضحة — والنتيجة صفر في صفر.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       SOLUTION SECTION
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <section id="solution" class="section">
+    <div class="container">
+      <div class="solution-wrapper">
+
+        <div class="reveal">
+          <div class="badge">💡 الحل المثالي</div>
+          <h2 class="section-title">
+            Clientoraa غادي تحل
+            <span class="gold"> كل هاد المشاكل</span>
+          </h2>
+          <p style="color:var(--gray); margin-bottom: 10px; font-size: 1rem;">
+            ما خاصكش تكون خبير تسويق — نحنا نتولاو كل شي، وأنت فقط تتلقا الزبناء.
+          </p>
+          <ul class="solution-list">
+            <li>
+              <div class="check">✓</div>
+              <div><strong>صفحة واتساب احترافية</strong> — بروفيل قوي يبني الثقة من أول نظرة</div>
+            </li>
+            <li>
+              <div class="check">✓</div>
+              <div><strong>كتالوج منتوجات احترافي</strong> — يعرض خدماتك بطريقة تجيب الزبناء</div>
+            </li>
+            <li>
+              <div class="check">✓</div>
+              <div><strong>ردود آلية ذكية</strong> — يردو على الزبناء حتى منك ما تكون نايم</div>
+            </li>
+            <li>
+              <div class="check">✓</div>
+              <div><strong>استراتيجية محتوى</strong> — كلام يقنع ويبيع من أول رسالة</div>
+            </li>
+            <li>
+              <div class="check">✓</div>
+              <div><strong>فانيل مبيعات كامل</strong> — من أول تواصل حتى الدفع</div>
+            </li>
+            <li>
+              <div class="check">✓</div>
+              <div><strong>دعم وتتبع لمدة 30 يوم</strong> — معاك حتى تشوف النتائج</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="solution-visual reveal">
+          <div class="glow-ring"></div>
+          <div class="glow-ring glow-ring-2"></div>
+          <div class="glow-ring glow-ring-3"></div>
+
+          <div class="phone-mockup">
+            <div class="phone-screen">
+              <div class="phone-topbar">
+                <div class="phone-avatar">C</div>
+                <div>
+                  <div class="phone-name">Clientoraa Business</div>
+                  <div class="phone-status">🟢 متصل الآن</div>
+                </div>
+              </div>
+              <div class="msg msg-received">
+                السلام! واش خدماتكم متوفرة؟ 🙏
+                <div class="msg-time">10:23</div>
+              </div>
+              <div class="msg msg-sent">
+                أهلاً! نعم الخدمة متوفرة 😊 كيفاش نقدر نعاونك؟
+                <div class="msg-time">10:24 ✓✓</div>
+              </div>
+              <div class="msg msg-received">
+                بغيت نعرف الثمن
+                <div class="msg-time">10:25</div>
+              </div>
+              <div class="msg msg-sent">
+                العرض الكامل بـ 4999 درهم فقط 🔥 وعندنا ضمان نتائج!
+                <div class="msg-time">10:25 ✓✓</div>
+              </div>
+              <div class="msg msg-received">
+                مزيان! واش ممكن نبدأ اليوم؟ 🚀
+                <div class="msg-time">10:26</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       OFFER SECTION
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <section id="offer" class="section">
+    <div class="container">
+      <div class="text-center reveal" style="margin-bottom: 50px;">
+        <div class="badge">🎯 العرض الحصري</div>
+        <h2 class="section-title">كل شي محتاجه لتبني آلة زبناء</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="offer-card reveal">
+        <div class="offer-tag">🔥 عرض محدود</div>
+
+        <div class="offer-name">باقة Clientoraa الكاملة</div>
+        <div class="offer-desc">كل ما تحتاجه لتحويل واتساب ديالك لمصدر مبيعات يومي</div>
+
+        <div class="offer-features">
+          <div class="feature-item"><span class="fi">📱</span> إعداد بروفيل احترافي</div>
+          <div class="feature-item"><span class="fi">🛍️</span> كتالوج منتوجات كامل</div>
+          <div class="feature-item"><span class="fi">🤖</span> ردود آلية ذكية</div>
+          <div class="feature-item"><span class="fi">✍️</span> كوبيرايتينغ مقنع</div>
+          <div class="feature-item"><span class="fi">📊</span> فانيل مبيعات احترافي</div>
+          <div class="feature-item"><span class="fi">🎯</span> استراتيجية محتوى شهرية</div>
+          <div class="feature-item"><span class="fi">📈</span> تقرير نتائج أسبوعي</div>
+          <div class="feature-item"><span class="fi">🛡️</span> ضمان 7 أيام</div>
+        </div>
+
+        <div class="bonus-box">
+          <div class="bonus-label">🎁 بونوص حصري مضمون معاك</div>
+          <ul class="bonus-list">
+            <li>قالب رسائل واتساب احترافي جاهز للاستخدام (قيمته 999 درهم)</li>
+            <li>دليل التسويق عبر واتساب 2024 (PDF حصري)</li>
+            <li>استشارة مجانية بعد 15 يوم لمتابعة النتائج</li>
+          </ul>
+        </div>
+
+        <div class="price-block">
+          <div class="price-old">8,999 درهم</div>
+          <div class="price-main">
+            <span class="price-currency">MAD</span>4,999
+          </div>
+          <div class="price-note">💳 يمكن الدفع على مرحلتين • الثمن غادي يتزيد قريباً</div>
+        </div>
+
+        <a href="https://wa.me/212600000000?text=السلام عليكم، بغيت نستفيد من عرض Clientoraa بـ 4999 درهم" class="btn btn-gold btn-lg" target="_blank" rel="noopener" style="width:100%; justify-content:center;">
+          💬 احجز مكانك الآن عبر واتساب
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       TESTIMONIALS
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <section id="testimonials" class="section">
+    <div class="container">
+      <div class="text-center reveal">
+        <div class="badge">⭐ شهادات العملاء</div>
+        <h2 class="section-title">ماذا قال عملاؤنا؟</h2>
+        <div class="divider"></div>
+        <p class="section-sub mx-auto">نتائج حقيقية من أشخاص حقيقيين — مو كلام فارغ</p>
+      </div>
+
+      <div class="testimonials-grid">
+
+        <div class="testimonial-card reveal reveal-delay-1">
+          <div class="stars">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <p class="testimonial-text">
+            "والله ما توقعت هاد النتيجة! في أول أسبوع جاوني 12 زبون جديد عبر واتساب. Clientoraa غيرت طريقة خدمتي بالكامل — شكراً من القلب!"
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background: linear-gradient(135deg, var(--gold), var(--gold-light));">ي</div>
+            <div class="author-info">
+              <div class="author-name">يوسف المنصوري</div>
+              <div class="author-role">صاحب متجر إلكتروني · الدار البيضاء</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal reveal-delay-2">
+          <div class="stars">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <p class="testimonial-text">
+            "كنت نصرف 2000 درهم فالإعلانات كل شهر بلا نتيجة. دفعت لـ Clientoraa مرة واحدة وهاني كنربح منها كل شهر. هي أحسن استثمار درته!"
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background: linear-gradient(135deg, #8B5CF6, #A78BFA);">ف</div>
+            <div class="author-info">
+              <div class="author-name">فاطمة الزهراء</div>
+              <div class="author-role">كوتش تطوير ذاتي · مراكش</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal reveal-delay-3">
+          <div class="stars">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <p class="testimonial-text">
+            "الخدمة فاقت توقعاتي بزاف! الردود الآلية وحدها وفرت ليا 3 ساعات يومياً. والزبناء كيقولو ليا 'واش نتوما روبو؟' 😂 النتائج مجنونة!"
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background: linear-gradient(135deg, #059669, #34D399);">خ</div>
+            <div class="author-info">
+              <div class="author-name">خالد البوعزاوي</div>
+              <div class="author-role">مدرب لياقة بدنية · فاس</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       STATS SECTION
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <section id="stats" class="section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item reveal">
+          <div class="stat-icon">🏆</div>
+          <div class="stat-number" data-target="50">0</div>
+          <div class="stat-label">عميل راضٍ ومعنا</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-2">
+          <div class="stat-icon">⚡</div>
+          <div class="stat-number" data-target="7">0</div>
+          <div class="stat-label">أيام للتسليم الكامل</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-4">
+          <div class="stat-icon">📱</div>
+          <div class="stat-number">100%</div>
+          <div class="stat-label">متوافق مع الهاتف</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       URGENCY
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <section id="urgency">
+    <div class="container">
+      <div class="urgency-box reveal">
+        <span class="urgency-fire">🔥</span>
+        <div class="spots-counter">
+          <div class="spots-dot"></div>
+          باقي 2 مكان فقط هذا الشهر!
+        </div>
+        <h2 class="urgency-title">لا تفوت هاد الفرصة</h2>
+        <p class="urgency-sub">
+          كنقبلو فقط عدد محدود من العملاء الجدد كل شهر — باش نضمنو جودة الخدمة لكل واحد. المكانين الباقيين غادي يمشيو بزربة!
+        </p>
+        <a href="https://wa.me/212600000000?text=بغيت نحجز مكاني قبل يتكمل" class="btn btn-gold btn-lg" target="_blank" rel="noopener">
+          🚀 احجز مكانك الآن قبل فوات الأوان
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       FINAL CTA
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <section id="final-cta">
+    <div class="container">
+      <div class="final-cta-inner reveal">
+        <div class="badge">💬 جاهز تبدأ؟</div>
+        <h2 class="section-title">
+          ابدأ رحلتك نحو
+          <span class="gold">زبناء يومياً</span>
+        </h2>
+        <div class="divider"></div>
+        <p class="section-sub mx-auto" style="margin-bottom: 36px;">
+          رسالة واحدة على واتساب كافية — فريقنا غادي يجاوبك خلال دقائق ويشرح ليك كل شي بالتفصيل.
+        </p>
+        <a href="https://wa.me/212600000000?text=السلام عليكم! بغيت نبدأ مع Clientoraa وأعرف أكثر على العرض" class="btn btn-gold btn-lg" target="_blank" rel="noopener">
+          <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          ابدأ الآن عبر واتساب
+        </a>
+        <div style="margin-top: 24px; display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+          <div class="trust-item"><span class="dot"></span> بلا أي التزام مسبق</div>
+          <div class="trust-item"><span class="dot"></span> رد خلال 5 دقائق</div>
+          <div class="trust-item"><span class="dot"></span> ضمان استرداد الأموال</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <footer>
+    <div class="container">
+      <span class="footer-logo">Client<span>oraa</span></span>
+      <p>© 2024 Clientoraa. جميع الحقوق محفوظة.</p>
+      <p style="margin-top: 6px;">صُنع بـ ❤️ في المغرب 🇲🇦</p>
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       FLOATING WHATSAPP BUTTON
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <a href="https://wa.me/212600000000?text=السلام! بغيت نعرف أكثر" class="floating-wa" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب">
+    <div class="wa-tooltip">تكلم معنا الآن 👋</div>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       JAVASCRIPT
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <script>
+    /* ─── NAVBAR SCROLL EFFECT ─── */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    }, { passive: true });
+
+    /* ─── INTERSECTION OBSERVER — REVEAL ON SCROLL ─── */
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => observer.observe(el));
+
+    /* ─── COUNTER ANIMATION ─── */
+    function animateCounter(el, target, duration = 1800) {
+      let start = 0;
+      const step = target / (duration / 16);
+      const timer = setInterval(() => {
+        start += step;
+        if (start >= target) {
+          el.textContent = target + '+';
+          clearInterval(timer);
+        } else {
+          el.textContent = Math.floor(start) + '+';
+        }
+      }, 16);
+    }
+
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseInt(el.getAttribute('data-target'));
+          if (target) animateCounter(el, target);
+          counterObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('[data-target]').forEach(el => counterObserver.observe(el));
+
+    /* ─── SMOOTH ANCHOR SCROLL ─── */
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
